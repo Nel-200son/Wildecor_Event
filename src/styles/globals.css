@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --gold-light: #D4AF37;
+    --gold-dark: #C9A84C;
+    --green-leaf: #4A6741;
+    --green-deep: #3D5C35;
+    --cream: #FAF6EF;
+    --cream-dark: #F0E8D8;
+    --text-dark: #1A1A1A;
+    --text-muted: #6B6B6B;
+    --white: #FFFFFF;
+  }
+
+  .dark {
+    --cream: #0D110A;       /* Rich dark olive/black background */
+    --cream-dark: #141A10;  /* Slightly lighter dark background */
+    --text-dark: #FAF6EF;   /* Ivory cream text color */
+    --text-muted: #A3ACA0;  /* Soft grey-green secondary text */
+    --white: #171E12;       /* Card background */
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Lato', Arial, sans-serif;
+    background-color: var(--cream);
+    color: var(--text-dark);
+    transition: background-color 0.5s ease, color 0.3s ease;
+  }
+
+  body {
+    @apply antialiased overflow-x-hidden;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Sharp image rendering optimization */
+  img {
+    image-rendering: -webkit-optimize-contrast; /* Chrome / Safari */
+    image-rendering: crisp-edges;               /* Firefox */
+  }
+
+  /* Focus rings for keyboard navigation */
+  :focus-visible {
+    outline: 2px solid var(--gold-dark);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--cream-dark);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--gold-dark);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--gold-light);
+  }
+}
+
+@layer utilities {
+  .text-shadow-gold {
+    text-shadow: 0 2px 4px rgba(212, 175, 55, 0.2);
+  }
+  .bg-glass {
+    background: rgba(250, 246, 239, 0.8);
+    backdrop-filter: blur(12px);
+  }
+  .dark .bg-glass {
+    background: rgba(13, 17, 10, 0.8);
+    backdrop-filter: blur(12px);
+  }
+}
+
+/* Accessibility: prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Masonry grid items transition */
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+}
